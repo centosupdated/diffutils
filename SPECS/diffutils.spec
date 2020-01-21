@@ -1,13 +1,14 @@
 Summary: A GNU collection of diff utilities
 Name: diffutils
 Version: 3.6
-Release: 5%{?dist}
+Release: 6%{?dist}
 Group: Applications/Text
 URL: http://www.gnu.org/software/diffutils/diffutils.html
 Source: ftp://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
 Patch1: diffutils-cmp-s-empty.patch
 Patch2: diffutils-i18n.patch
 Patch3: diffutils-3.6-covscan.patch
+Patch4: diffutils-3.6-shows_incorrect_data.patch
 License: GPLv3+
 Requires(post): info
 Requires(preun): info
@@ -34,8 +35,12 @@ Install diffutils if you need to compare text files.
 %patch1 -p1 -b .cmp-s-empty
 
 %patch2 -p1 -b .i18n
+
 # covscan issues
 %patch3 -p1 -b .covscan
+
+# bz#1732960, cmp -b shows incorrect data
+%patch4 -p1 -b .shows_incorrect_data
 
 # Run autoreconf for aarch64 support (bug #925256).
 autoreconf
@@ -78,6 +83,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_infodir}/diffutils.info*gz
 
 %changelog
+* Tue Nov 19 2019 Than Ngo <than@redhat.com> - 3.6-6
+- Resolves: #1732960 - cmp -b shows incorrect data
+
 * Mon Aug 13 2018 Than Ngo <than@redhat.com> - 3.6-5
 - Resolves: #1606949, covscan issues
 

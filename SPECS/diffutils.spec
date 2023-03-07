@@ -1,13 +1,15 @@
 Summary: A GNU collection of diff utilities
 Name: diffutils
 Version: 3.3
-Release: 5%{?dist}
+Release: 6%{?dist}
 Group: Applications/Text
 URL: http://www.gnu.org/software/diffutils/diffutils.html
 Source: ftp://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
 Patch1: diffutils-cmp-s-empty.patch
 Patch2: diffutils-mkdir_p.patch
 Patch4: diffutils-i18n.patch
+# reversing some of the changes made in diffutils-3.3-5 due to performance issue
+# https://www.mail-archive.com/bug-diffutils@gnu.org/msg00919.html
 Patch5: diffutils-3.3-diffseq.patch
 License: GPLv3+
 Requires(post): info
@@ -39,7 +41,7 @@ Install diffutils if you need to compare text files.
 
 %patch4 -p1 -b .i18n
 
-%patch5 -p1 -b .diffseq
+%patch5 -p1 -b .garbage
 
 %build
 %configure
@@ -74,6 +76,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_infodir}/diffutils.info*gz
 
 %changelog
+* Wed Feb 15 2023 Than Ngo <than@redhat.com> - 3.3-6
+- Resolves: #2152980, regression
+
 * Wed Nov 21 2018 Than Ngo <than@redhat.com> - 3.3-5
 - Resolves: #1611281, diff -y produces garbage
 
